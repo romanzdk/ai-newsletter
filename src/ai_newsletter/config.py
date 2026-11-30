@@ -9,10 +9,11 @@ from pydantic_ai.models.openrouter import OpenRouterModelSettings
 MODEL = "openrouter:anthropic/claude-haiku-5.5"
 # One upstream provider for the whole conversation: the model's thinking blocks are signed by the
 # provider that made them, and OpenRouter switching provider between a tool call and the answer
-# makes the next request fail. No prompt logging for training (the inputs are public pages anyway).
-# if Anthropic's endpoint is down, model steps fail and the run reports it as partial/failed
+# makes the next request fail. The OpenRouter account enforces zero data retention, and Anthropic's
+# own endpoint is not ZDR, so the pinned provider is Google Vertex (ZDR). If it is down, model steps
+# fail and the run reports it as partial/failed.
 MODEL_SETTINGS = OpenRouterModelSettings(
-    openrouter_provider={"only": ["anthropic"], "allow_fallbacks": False, "data_collection": "deny"},
+    openrouter_provider={"only": ["google-vertex"], "allow_fallbacks": False, "data_collection": "deny", "zdr": True},
     timeout=120,  # seconds per model request
 )
 TIMEZONE = ZoneInfo("Europe/Prague")

@@ -10,8 +10,8 @@ MODEL = "openrouter:anthropic/claude-haiku-5.5"
 # One upstream provider for the whole conversation: the model's thinking blocks are signed by the
 # provider that made them, and OpenRouter switching provider between a tool call and the answer
 # makes the next request fail. The OpenRouter account enforces zero data retention, and Anthropic's
-# own endpoint is not ZDR, so the pinned provider is Google Vertex (ZDR). If it is down, model steps
-# fail and the run reports it as partial/failed.
+# own endpoint is not ZDR, so the pinned provider is Google Vertex (ZDR). If it stays down past the
+# retries below, model steps fail and the run reports it as partial/failed.
 MODEL_SETTINGS = OpenRouterModelSettings(
     openrouter_provider={"only": ["google-vertex"], "allow_fallbacks": False, "data_collection": "deny", "zdr": True},
     timeout=120,  # seconds per model request

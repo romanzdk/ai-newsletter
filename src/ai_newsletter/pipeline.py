@@ -9,6 +9,7 @@ The run always ends with a truthful status:
     failed    no usable result; the report says so and history keeps the last good run
 """
 
+import time
 from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -18,7 +19,14 @@ from pydantic_ai.usage import RunUsage, UsageLimits
 
 from ai_newsletter import days, report, store
 from ai_newsletter.agents import FETCH_TOOL, VerifyDeps, triage_agent, triage_prompt, verifier, verify_prompt
-from ai_newsletter.config import MAX_EVENTS_TO_VERIFY, MAX_ITEMS, MAX_REQUESTS_PER_RUN, MODEL, RUN_COST_LIMIT_USD
+from ai_newsletter.config import (
+    MAX_EVENTS_TO_VERIFY,
+    MAX_ITEMS,
+    MAX_REQUESTS_PER_RUN,
+    MODEL,
+    RUN_COST_LIMIT_USD,
+    RUN_TIME_LIMIT_SECONDS,
+)
 from ai_newsletter.models import Candidate, EventPlan, EventResult, HistoryItem, Rejection, RunRecord, Skip, Usage
 from ai_newsletter.sources import collect
 from ai_newsletter.web import Web
@@ -55,9 +63,10 @@ async def run_day(day: date, data_dir: Path, replay_from: Path | None = None, ag
         model=MODEL,
     )
     usage = RunUsage()
+    deadline = time.monotonic() + RUN_TIME_LIMIT_SECONDS
     try:
         history, rejected = store.load_history(data_dir, day), store.load_rejections(data_dir, day)
-        await _run(record, web, history, rejected, usage, agentic)
+        await _run(record, web, history, rejected, usage, agentic, deadline)
         if record.events and all(event.error for event in record.events):
             raise RunFailed("no event could be verified")
         problems = any(not c.ok for c in record.coverage) or any(e.error for e in record.events)
@@ -83,6 +92,7 @@ async def _run(
     rejected: dict[str, Rejection],
     usage: RunUsage,
     agentic: bool,
+    deadline: float,
 ) -> None:
     record.candidates, record.coverage = await collect(web, record.day)
     if not any(source.ok for source in record.coverage):
@@ -97,6 +107,7 @@ async def _run(
         deps=set(by_id),
         usage=usage,
         usage_limits=LIMITS,
+        timeout=_time_left(deadline),
     )
     plans = triage.output.events
     record.skipped = triage.output.skipped
@@ -107,7 +118,7 @@ async def _run(
             record.events.append(EventResult(plan=plan, error=f"{BUDGET_SPENT} before this event"))
             continue
         candidates = [by_id[candidate_id] for candidate_id in plan.candidate_ids]
-        record.events.append(await verify_event(plan, candidates, record.day, web, history, usage, agentic))
+        record.events.append(await verify_event(plan, candidates, record.day, web, history, usage, agentic, deadline))
     select(record.events, record.day, history)
     record.rejected = rejections(record)
 
@@ -120,6 +131,7 @@ async def verify_event(
     history: list[HistoryItem],
     usage: RunUsage,
     agentic: bool,
+    deadline: float | None = None,
 ) -> EventResult:
     result = EventResult(plan=plan)
     deps = VerifyDeps(web)
@@ -129,7 +141,12 @@ async def verify_event(
     prompt = verify_prompt(day, plan, candidates, deps, history)
     try:
         run = await verifier.run(
-            prompt, deps=deps, toolsets=[FETCH_TOOL] if agentic else [], usage=usage, usage_limits=LIMITS
+            prompt,
+            deps=deps,
+            toolsets=[FETCH_TOOL] if agentic else [],
+            usage=usage,
+            usage_limits=LIMITS,
+            timeout=_time_left(deadline),
         )
         result.verdict = run.output
     except UsageLimitExceeded as error:
@@ -139,6 +156,10 @@ async def verify_event(
     result.pages_read = [url for url, page in deps.pages.items() if page.ok]
     result.refused_urls = deps.refused
     return result
+
+
+def _time_left(deadline: float | None) -> float | None:
+    return None if deadline is None else max(deadline - time.monotonic(), 0.001)
 
 
 def select(events: list[EventResult], day: date, history: list[HistoryItem]) -> None:

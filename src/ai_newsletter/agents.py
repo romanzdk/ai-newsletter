@@ -9,10 +9,19 @@ from dataclasses import dataclass, field
 from datetime import date
 
 from pydantic_ai import Agent, ModelRetry, RunContext
+from pydantic_ai.capabilities import RetryOnModelErrors
 from pydantic_ai.toolsets import FunctionToolset
 
 from ai_newsletter import days
-from ai_newsletter.config import MAX_EVENTS_TO_VERIFY, MAX_FETCHES_PER_EVENT, MODEL, MODEL_SETTINGS, OFFICIAL_CHANGELOGS
+from ai_newsletter.config import (
+    MAX_EVENTS_TO_VERIFY,
+    MAX_FETCHES_PER_EVENT,
+    MODEL,
+    MODEL_RETRY_ATTEMPTS,
+    MODEL_RETRY_MAX_WAIT,
+    MODEL_SETTINGS,
+    OFFICIAL_CHANGELOGS,
+)
 from ai_newsletter.models import Candidate, EventPlan, HistoryItem, Rejection, Triage, Verdict
 from ai_newsletter.web import Page, Web, page_text
 
@@ -29,11 +38,16 @@ AUDIENCE = (
     "company PR, minor fixes, generic tutorials, re-posts of old projects without new information."
 )
 
+RETRY_BUSY_MODEL = RetryOnModelErrors(
+    max_attempts=MODEL_RETRY_ATTEMPTS, initial_delay=2, max_delay=MODEL_RETRY_MAX_WAIT
+)
+
 # --- Triage ----------------------------------------------------------------------
 
 triage_agent = Agent(
     MODEL,
     model_settings=MODEL_SETTINGS,
+    capabilities=[RETRY_BUSY_MODEL],
     defer_model_check=True,  # the API key is needed only when the model is called, not on import
     output_type=Triage,
     instructions=(
@@ -87,6 +101,7 @@ class VerifyDeps:
 verifier = Agent(
     MODEL,
     model_settings=MODEL_SETTINGS,
+    capabilities=[RETRY_BUSY_MODEL],
     defer_model_check=True,
     deps_type=VerifyDeps,
     output_type=Verdict,

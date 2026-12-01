@@ -360,7 +360,7 @@ Concrete failures and earlier runs are in [`evals/RESULTS.md`](evals/RESULTS.md)
 
 | Level | Status |
 |---|---|
-| **Offline** | 41 tests with fictional data and fake models: Prague day and DST, source parsing and paging, "no longer covers that day" detection, allowlist, malformed URLs and redirects, retries, history and rejections, statuses, usage limit, duplicates, report format. |
+| **Offline** | 45 tests with fictional data and fake models: Prague day and DST, source parsing and paging, "no longer covers that day" detection, allowlist, malformed URLs and redirects, retries (pages and a busy model provider), run time limit, history and rejections, statuses, usage limit, duplicates, report format. |
 | **Real model** | Dev and holdout evals in Braintrust ([above](#evaluation)). Case labels were written by Claude, the AI that built this project, and **still need a human review**. |
 | **Live sources** | Real runs for 2026-11-16 and 2026-11-17 (9 sources) and 2026-11-18 (13 sources): all sources read, complete reports, replays from saved snapshots. |
 | **Delivery** | 6 offline tests against a fake Telegram API, and one real send to a private chat. |
@@ -404,8 +404,10 @@ Concrete failures and earlier runs are in [`evals/RESULTS.md`](evals/RESULTS.md)
 
 **Operations**
 
-- **One model provider.** All model calls go to Anthropic through OpenRouter, with no fallback; if it
-  is down, the run is partial or failed.
+- **One model provider.** All model calls go to Google Vertex through OpenRouter, with no fallback. A
+  busy provider (429, 5xx, a dropped connection) is asked again for about 2.5-5 minutes, honouring a
+  Retry-After of up to 60 s; if it is still down, the run is partial or failed. Model steps stop after
+  40 minutes, so a slow run still ends with a report.
 - **Not built yet:** the weekly "Trend týdne" section, corrections of past reports, e-mail delivery.
   Scheduling is left to cron.
 

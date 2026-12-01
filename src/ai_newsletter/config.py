@@ -10,12 +10,18 @@ MODEL = "openrouter:anthropic/claude-haiku-5.5"
 # One upstream provider for the whole conversation: the model's thinking blocks are signed by the
 # provider that made them, and OpenRouter switching provider between a tool call and the answer
 # makes the next request fail. The OpenRouter account enforces zero data retention, and Anthropic's
-# own endpoint is not ZDR, so the pinned provider is Google Vertex (ZDR). If it is down, model steps
-# fail and the run reports it as partial/failed.
+# own endpoint is not ZDR, so the pinned provider is Google Vertex (ZDR). If it stays down past the
+# retries below, model steps fail and the run reports it as partial/failed.
 MODEL_SETTINGS = OpenRouterModelSettings(
     openrouter_provider={"only": ["google-vertex"], "allow_fallbacks": False, "data_collection": "deny", "zdr": True},
     timeout=120,  # seconds per model request
 )
+# A busy provider (429, 5xx, a dropped connection) is asked again with growing, jittered waits of 2 s up to
+# MODEL_RETRY_MAX_WAIT, about 2.5-5 minutes in all; a provider asking for a longer wait fails the request at once.
+MODEL_RETRY_ATTEMPTS = 10
+MODEL_RETRY_MAX_WAIT = 60
+# The scheduler kills a job after 50 minutes; model steps stop earlier, so a run that waited still ends with a report.
+RUN_TIME_LIMIT_SECONDS = 40 * 60
 TIMEZONE = ZoneInfo("Europe/Prague")
 
 MAX_ITEMS = 7  # items in the report, at most

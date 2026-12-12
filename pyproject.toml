@@ -8,27 +8,27 @@ authors = [
 license = "MIT"
 requires-python = ">=3.13"
 dependencies = [
-    "httpx>=0.28.1",
-    "pydantic-ai-slim[openrouter]>=2.70.0",
+    "httpx>=0.29.0",
+    "pydantic-ai-slim[openrouter]>=2.77.0",
 ]
 
 [project.scripts]
 ai-newsletter = "ai_newsletter.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.13.5,<0.14.0"]
+requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
 
 [dependency-groups]
 dev = [
     "pytest>=9.2.0",
     "pytest-asyncio>=1.5.0",
-    "ruff>=0.17.5",
+    "ruff>=0.17.6",
 ]
 evals = [
-    "autoevals>=0.4.1",
-    "braintrust>=0.51.0",
-    "openai>=3.55.1",
+    "autoevals>=0.6.0",
+    "braintrust>=0.54.0",
+    "openai>=3.60.0",
 ]
 
 [tool.uv]

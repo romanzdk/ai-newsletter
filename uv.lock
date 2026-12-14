@@ -31,7 +31,7 @@ evals = [
 [package.metadata]
 requires-dist = [
     { name = "httpx", specifier = ">=0.29.0" },
-    { name = "pydantic-ai-slim", extras = ["openrouter"], specifier = ">=2.77.0" },
+    { name = "pydantic-ai-slim", extras = ["openrouter"], specifier = ">=2.79.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -42,8 +42,8 @@ dev = [
 ]
 evals = [
     { name = "autoevals", specifier = ">=0.6.0" },
-    { name = "braintrust", specifier = ">=0.54.0" },
-    { name = "openai", specifier = ">=3.60.0" },
+    { name = "braintrust", specifier = ">=0.55.0" },
+    { name = "openai", specifier = ">=3.65.0" },
 ]
 
 [[package]]
@@ -94,7 +94,7 @@ wheels = [
 
 [[package]]
 name = "braintrust"
-version = "0.54.0"
+version = "0.55.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "certifi" },
@@ -109,9 +109,9 @@ dependencies = [
     { name = "typing-extensions" },
     { name = "wrapt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ae/51/ce76ccc5290d9a0e133eec533bc3186309cf62691c7206c8b3fad1b5d0e0/braintrust-0.54.0.tar.gz", hash = "sha256:7474c756cd0b69c444d3117388ab5a6f5bd1b5e7bbf199e8a61a5c595512e6f9", size = 724656, upload-time = "2026-11-30T16:48:50.405Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/cd/3b/f19f2d5653191e75ed7ad3c130397f0c58df357f3e1d748e6eae20c43106/braintrust-0.55.0.tar.gz", hash = "sha256:e1b89f4f3bfdb42d16d355b3826af5d0e7ed4bf730dda8de3fcfdc318c6581f5", size = 732580, upload-time = "2026-12-04T10:41:16.446Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/f3/c4/fa195ec1d687b400642e991809d5a8a0be34fbdc5f52ea0bb75be1585706/braintrust-0.54.0-py3-none-any.whl", hash = "sha256:f7f918192628ebea1fea38ed5d5ba8aae1f4982d37d36097efc63073b44c0096", size = 865789, upload-time = "2026-11-30T16:48:48.367Z" },
+    { url = "https://files.pythonhosted.org/packages/33/d5/c73405a57a391d1d78e2f27151e6dec50decf79c177a186c375d260832fa/braintrust-0.55.0-py3-none-any.whl", hash = "sha256:38bb0352ce4cf9013625a254ba4fb4289413795c04e7950ee81186de0762e206", size = 874074, upload-time = "2026-12-04T10:41:14.987Z" },
 ]
 
 [[package]]
@@ -498,7 +498,7 @@ wheels = [
 
 [[package]]
 name = "openai"
-version = "3.60.0"
+version = "3.65.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -508,9 +508,9 @@ dependencies = [
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/3d/25/e8930142b7d668fac78b1d7bd278f7142ea32c233ef762f9aebef0c07ea6/openai-3.60.0.tar.gz", hash = "sha256:077657587f7d2d55b943a135c3e183f87cf7dc66644caa3c0bbc2bde1fe65de9", size = 2430829, upload-time = "2026-11-26T07:10:37.418Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/42/9e/ac0fb106ab2f026b93b93b562994e74b98a5bc033314206d19a92d0ba84d/openai-3.65.0.tar.gz", hash = "sha256:aa1549ac5fca834d2dce3d03974d11d4592b683dc458fb7a122806cc0d466144", size = 2437186, upload-time = "2026-12-05T04:19:51.656Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/33/c3/8190c2a9bc1776056b6d08b7d8d1782ad843ca3dc049b52de0f2053b546d/openai-3.60.0-py3-none-any.whl", hash = "sha256:476e79f256a4ce74848b7abae9f074352a69dca6e7e8987d565ee883a3b7e496", size = 2455657, upload-time = "2026-11-26T07:10:35.78Z" },
+    { url = "https://files.pythonhosted.org/packages/e0/9c/5f064b30d12bfd0739c07ee90ad0035eb453f1514960e743e5c55059f2fd/openai-3.65.0-py3-none-any.whl", hash = "sha256:953c1ec4eb649e41f34fce91cba613b92179bcd2d2eda63cf039f6697ac1215c", size = 2508642, upload-time = "2026-12-05T04:19:49.264Z" },
 ]
 
 [[package]]
@@ -613,7 +613,7 @@ wheels = [
 
 [[package]]
 name = "pydantic-ai-slim"
-version = "2.77.0"
+version = "2.79.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -626,9 +626,9 @@ dependencies = [
     { name = "truststore", marker = "sys_platform != 'emscripten'" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/dd/48/1d2e9e5581b6f84ca86ede7bd735cd870cdc7f03af7dca581c386449ac94/pydantic_ai_slim-2.77.0.tar.gz", hash = "sha256:28ae793fb801145d97f7c7ea8e060b26e313f59e6d0972caaa147fe27827a6c0", size = 2920936, upload-time = "2026-11-28T00:01:42.376Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/51/e8/ecafcbf3d7eaacd6ccb2fd6d71e871e332429b5035ba19db106f367166e1/pydantic_ai_slim-2.79.0.tar.gz", hash = "sha256:c86c3bb17cacce9ff7d84b3bb634e3287407ebc27b383e8e883fac946cf8dd8b", size = 3115567, upload-time = "2026-12-04T21:58:57.165Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/0c/05/05f6406a6aad9ca19f7daf13ec2e313063e5fea0ac60bc29e5fb3651fa23/pydantic_ai_slim-2.77.0-py3-none-any.whl", hash = "sha256:83642b33f343a4ee170cb986336226d18ab0b0da37581d76f8169b2c10e32a9d", size = 3336285, upload-time = "2026-11-28T00:01:30.054Z" },
+    { url = "https://files.pythonhosted.org/packages/2e/fa/e0ba8fa68f5d3bea62b606fe2caf9846eb2c4e27688166f4ecca338d6fba/pydantic_ai_slim-2.79.0-py3-none-any.whl", hash = "sha256:4a82d6d8eac2d8eb1526a6e0decdacd74d952b4c4ac4de129e6b9f39e072d81b", size = 3552504, upload-time = "2026-12-04T21:58:44.099Z" },
 ]
 
 [package.optional-dependencies]
@@ -728,7 +728,7 @@ wheels = [
 
 [[package]]
 name = "pydantic-graph"
-version = "2.77.0"
+version = "2.79.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -736,9 +736,9 @@ dependencies = [
     { name = "pydantic" },
     { name = "typing-inspection" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/93/1d/d8dd6e135ea68a1b947698fb22c53b4ee4ab1be3010f75d13c578a199076/pydantic_graph-2.77.0.tar.gz", hash = "sha256:429439970c0f39105e9745e0b587860f5197cafe29bc54a5209a0016c63e299e", size = 47818, upload-time = "2026-11-28T00:01:45.719Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/d6/9f/b580cb8e36f56a964c53fb16df306b6066ce2e1f7cecf6e5c2f2ea4c2c4d/pydantic_graph-2.79.0.tar.gz", hash = "sha256:08507a5d6fdb5ceb55da58bc6cb78af18eb02ddecd7d3b3fac0935c79f87234f", size = 48462, upload-time = "2026-12-04T21:59:00.437Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/96/29ca660d7163d6b57608d554fbb99d21c039b28aa3b823fafa0a08d7aec7/pydantic_graph-2.77.0-py3-none-any.whl", hash = "sha256:af69635b0d2efdbe947a146b46a2b258a8ec9f9a877d27609ffdf7311c16cc11", size = 54953, upload-time = "2026-11-28T00:01:35.587Z" },
+    { url = "https://files.pythonhosted.org/packages/44/28/0f1e40694b6f996bb09b304e0fefee682921555d13430231517984b1ed2c/pydantic_graph-2.79.0-py3-none-any.whl", hash = "sha256:4c8a53a20a5af858dca9ef06c378632dba6787c132c2cb08be5b031a103e5eef", size = 55600, upload-time = "2026-12-04T21:58:48.901Z" },
 ]
 
 [[package]]
